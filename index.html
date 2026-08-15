@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Vaidiiii! 🌸✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            background-color: #1a151d;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.8s ease;
+        }
+        body.light-mode { background-color: #ffe6e9; color: #4a4a4a; }
+        
+        .container { width: 92%; max-width: 420px; text-align: center; padding: 15px; }
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 28px;
+            padding: 25px 20px;
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+            color: #333;
+            animation: fadeIn 0.6s ease-in-out;
+            position: relative;
+        }
+        .hidden { display: none !important; }
+
+        /* Typography */
+        h1.serif-title { font-family: 'Playfair Display', serif; color: #d63031; font-size: 26px; margin: 10px 0; }
+        .sub-tag { font-size: 11px; letter-spacing: 2px; color: #e84393; text-transform: uppercase; font-weight: 600; }
+        p.desc { font-size: 13.5px; color: #666; margin-bottom: 18px; line-height: 1.5; }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, #ff7675, #fd79a8);
+            color: white; border: none; padding: 12px 28px; border-radius: 25px;
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(253, 121, 168, 0.4); transition: all 0.3s ease;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(253, 121, 168, 0.6); }
+
+        /* Media Elements */
+        .gif-box { width: 160px; height: 160px; margin: 0 auto 15px; border-radius: 20px; overflow: hidden; border: 3px solid #ffeaa7; }
+        .gif-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .photo-frame {
+            width: 100%;
+            height: 250px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 4px solid #fff;
+        }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Special Childhood Frame Styling */
+        .childhood-frame {
+            border: 5px solid #ffeaa7;
+            box-shadow: 0 10px 25px rgba(255, 234, 167, 0.6);
+        }
+
+        /* Cake Simulation Area */
+        .cake-container { position: relative; margin: 25px 0; cursor: pointer; user-select: none; }
+        .cake-graphic { font-size: 80px; transition: transform 0.2s; }
+        .cake-graphic:active { transform: scale(0.92); }
+        .progress-bar { width: 100%; height: 8px; background: #ffeaa7; border-radius: 4px; margin-top: 15px; overflow: hidden; }
+        .progress-fill { width: 0%; height: 100%; background: #fd79a8; transition: width 0.2s; }
+
+        /* Wish Reveal Flip Cards */
+        .wish-cards { display: flex; flex-direction: column; gap: 12px; margin: 15px 0; }
+        .card-item {
+            background: #fff5f6; border: 1.5px dashed #fab1a0; padding: 14px;
+            border-radius: 16px; cursor: pointer; transition: 0.3s; font-size: 13px; color: #e84393; font-weight: 500;
+        }
+        .card-item:hover { background: #ffeae8; }
+
+        /* Handwritten Letter Screen */
+        .letter-box {
+            background: #fffdf9; border: 1px solid #f1e5d1; border-left: 4px solid #fd79a8;
+            padding: 20px; border-radius: 15px; text-align: left; font-size: 14px;
+            color: #444; line-height: 1.7; max-height: 300px; overflow-y: auto;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+        .letter-text { font-family: 'Caveat', cursive; font-size: 19px; color: #2d3436; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND MUSIC (Valam Avo Ne) -->
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+
+        <!-- SCREEN 1: DARK ROOM INTRO -->
+        <div id="step1">
+            <p style="font-size: 12px; letter-spacing: 3px; color: #aaa;">SHHH...</p>
+            <h1 style="color: #fff; font-size: 30px; margin: 20px 0; font-family: 'Playfair Display', serif;">The room is dark.</h1>
+            <button class="btn" onclick="turnOnLights()">Turn on the lights 💡</button>
+        </div>
+
+        <!-- SCREEN 2: CAT GIF INTRO -->
+        <div id="step2" class="card hidden">
+            <span class="sub-tag">• HAPPY BIRTHDAY VAIDIIII •</span>
+            <div class="gif-box" style="margin-top: 15px;">
+                <img src="cat.gif" alt="Cute Cat">
+            </div>
+            <h1 class="serif-title">Happy Birthday! 🌸</h1>
+            <p class="desc">Happyyyy Birthdayyyy myy therapist. I made this tiny celebration page just for you! ❤️</p>
+            <button class="btn" onclick="nextStep(3)">Do you want to see it? Yes! 👉</button>
+        </div>
+
+        <!-- SCREEN 3: CHILDHOOD PHOTO (SPECIAL NOSTALGIA SLIDE) -->
+        <div id="step3" class="card hidden">
+            <span class="sub-tag">• NOSTALGIA & MEMORIES •</span>
+            <div class="photo-frame childhood-frame">
+                <img src="photo5.jpg" alt="Little Vaidiiii">
+            </div>
+            <h1 class="serif-title" style="font-size: 20px;">Look at Little Vaidiiii! 🥺✨</h1>
+            <p class="desc">From this cute little angel to the strongest woman today — you've always been so precious!</p>
+            <button class="btn" onclick="nextStep(4)">See Memory #1 👉</button>
+        </div>
+
+        <!-- SCREEN 4: PHOTO MEMORY 1 -->
+        <div id="step4" class="card hidden">
+            <span class="sub-tag">• SPECIAL MEMORIES •</span>
+            <div class="photo-frame">
+                <img src="photo1.jpg" alt="Vaidiiii Photo 1">
+            </div>
+            <h1 class="serif-title" style="font-size: 20px;">My Biggest Comfort & Safe Place ✨</h1>
+            <p class="desc">To the girl who has always stayed beside me, no matter what life brings.</p>
+            <button class="btn" onclick="nextStep(5)">Release the balloons 🎈</button>
+        </div>
+
+        <!-- SCREEN 5: CAKE CUTTING INTERACTIVE -->
+        <div id="step5" class="card hidden">
+            <span class="sub-tag">• CAKE TIME •</span>
+            <h1 class="serif-title">Cut the cake and make a wish 🎂</h1>
+            <p class="desc">Tap across the cake repeatedly to cut it!</p>
+            
+            <div class="cake-container" onclick="cutCake()">
+                <div class="cake-graphic" id="cakeEmoji">🎂</div>
+                <div class="progress-bar"><div class="progress-fill" id="cutProgress"></div></div>
+            </div>
+            
+            <p id="cakeStatus" style="font-size: 12px; color: #e84393; font-weight: 600;">Tap cake to cut (0%)</p>
+            <button id="cakeNextBtn" class="btn hidden" onclick="nextStep(6)" style="margin-top: 15px;">See Memory #2 👉</button>
+        </div>
+
+        <!-- SCREEN 6: PHOTO MEMORY 2 -->
+        <div id="step6" class="card hidden">
+            <span class="sub-tag">• MORE MEMORIES •</span>
+            <div class="photo-frame">
+                <img src="photo2.jpg" alt="Vaidiiii Photo 2">
+            </div>
+            <h1 class="serif-title" style="font-size: 20px;">Keep Shining, Keep Smiling 💫</h1>
+            <p class="desc">May this year bring you everything your heart has been silently wishing for.</p>
+            <button class="btn" onclick="nextStep(7)">Open Birthday Wishes 🎁</button>
+        </div>
+
+        <!-- SCREEN 7: REVEAL BIRTHDAY WISHES -->
+        <div id="step7" class="card hidden">
+            <span class="sub-tag">• SURPRISE CARDS •</span>
+            <h1 class="serif-title">Reveal your birthday wishes ✨</h1>
+            <p class="desc">Every card holds a little prayer for you.</p>
+            
+            <div class="wish-cards">
+                <div class="card-item" onclick="revealCard(this, '🌸 I hope my prayers hug you whenever my arms can’t!')">
+                    🎁 <strong>Wish #1</strong> — Tap to reveal
+                </div>
+                <div class="card-item" onclick="revealCard(this, '✨ May your life be filled with endless peace, happiness & smiles!')">
+                    🎁 <strong>Wish #2</strong> — Tap to reveal
+                </div>
+                <div class="card-item" onclick="revealCard(this, '💖 Never forget how deeply loved and appreciated you are!')">
+                    🎁 <strong>Wish #3</strong> — Tap to reveal
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextStep(8)" style="margin-top: 10px;">Read Special Letter ✉️</button>
+        </div>
+
+        <!-- SCREEN 8: SPECIAL HANDWRITTEN LETTER & PHOTO 3 -->
+        <div id="step8" class="card hidden">
+            <span class="sub-tag">• LETTER FOR MY FAVORITE PERSON •</span>
+            <h1 class="serif-title" style="margin-bottom: 10px;">Dear Vaidiiii, 💕</h1>
+            
+            <div class="photo-frame" style="height: 160px; margin: 10px 0;">
+                <img src="photo3.jpg" alt="Vaidiiii Photo 3">
+            </div>
+
+            <div class="letter-box">
+                <p class="letter-text">Happyyyy Birthdayyyy myy therapist. 🌸</p><br>
+                <p class="letter-text">Happiest birthday to the girl who has always stayed beside me, no matter what life brings. You're my strongest woman, my biggest comfort and my safest place.</p><br>
+                <p class="letter-text">I pray that your life is always filled with happiness, peace and endless smiles. I hope my prayers hug you whenever my arms can't.</p><br>
+                <p class="letter-text">Thank you for always supporting me, understanding me and never giving up on me. I truly can't imagine my life without you.</p><br>
+                <p class="letter-text">May this year bring you everything your heart has been silently wishing for.</p><br>
+                <p class="letter-text">Keep shining, keep smiling and never forget how deeply loved and appreciated you are.</p><br>
+                <p class="letter-text">Having you in my life is one of God's biggest blessings, and I'll always be thankful for you. ❤️</p><br>
+                <p class="letter-text" style="text-align: right; color: #e84393;"><strong>Happy Birthday once again, my favorite person! ✨</strong></p>
+            </div>
+
+            <button class="btn" onclick="triggerConfetti()" style="margin-top: 18px;">Celebrate Again! 🎉</button>
+        </div>
+
+    </div>
+
+    <script>
+        let music = document.getElementById("bgMusic");
+
+        function turnOnLights() {
+            document.body.classList.add("light-mode");
+            document.getElementById("step1").classList.add("hidden");
+            document.getElementById("step2").classList.remove("hidden");
+            music.play().catch(e => console.log("Audio play allowed on tap"));
+            triggerConfetti();
+        }
+
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden'));
+            document.getElementById('step' + stepNumber).classList.remove('hidden');
+            triggerConfetti();
+        }
+
+        // Cake Progress Logic
+        let cutClicks = 0;
+        function cutCake() {
+            if(cutClicks < 5) {
+                cutClicks++;
+                let percent = cutClicks * 20;
+                document.getElementById('cutProgress').style.width = percent + '%';
+                document.getElementById('cakeStatus').innerText = `Cutting... (${percent}%)`;
+                
+                if(cutClicks === 5) {
+                    document.getElementById('cakeEmoji').innerText = '🍰🎂🍰';
+                    document.getElementById('cakeStatus').innerText = 'Cut Complete! 🎉 Make a wish!';
+                    document.getElementById('cakeNextBtn').classList.remove('hidden');
+                    triggerConfetti();
+                }
+            }
+        }
+
+        function revealCard(element, message) {
+            element.innerHTML = message;
+            element.style.background = "#ffeaa7";
+            element.style.color = "#d63031";
+            triggerConfetti();
+        }
+
+        function triggerConfetti() {
+            confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
+        }
+    </script>
+</body>
+</html>
