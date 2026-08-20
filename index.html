@@ -7,7 +7,6 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
     
-    /* Default Dark Mode for Slide 1 */
     body { 
       background-color: #121212; 
       color: #f1f1f1; 
@@ -19,13 +18,11 @@
       transition: background-color 0.8s ease, color 0.8s ease; 
     }
 
-    /* Pink Aesthetic Mode triggered after Slide 1 */
     body.pink-mode { 
       background-color: #ffe6ea; 
       color: #4a4a4a; 
     }
 
-    /* Card Styling */
     .card { 
       background: #1e1e1e; 
       width: 90%; 
@@ -39,7 +36,6 @@
       border: 1px solid #333; 
     }
 
-    /* Pink Mode Card Style */
     body.pink-mode .card { 
       background: #ffffff; 
       border: none; 
@@ -127,9 +123,9 @@
 
   <!-- Slide 5 (Photo 6) -->
   <div class="card" id="slide5">
-    <h2>No Klesh Zone 😇✨</h2>
+    <h2>No Kalesh Zone 😇✨</h2>
     <img src="photo6.jpg" alt="Cute Photo">
-    <p>My vaidiiii without devshi wale klesh 😅🫣🤭</p>
+    <p>My vaidiiii without devshi wale kalesh 😅🫣🤭</p>
     <button class="btn" onclick="nextSlide(6)">Next Photo 📸</button>
   </div>
 
@@ -191,16 +187,11 @@
 
   <script>
     function startExperience() {
-      // Turn background into Pink Aesthetic
       document.body.classList.add('pink-mode');
-      
-      // Play Music
       var music = document.getElementById("bg-music");
       if (music) {
         music.play().catch(function(e) { console.log("Audio Error: ", e); });
       }
-      
-      // Go to Slide 2
       nextSlide(2);
     }
 
