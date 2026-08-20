@@ -3,25 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday Vaidiiii! ❤️</title>
+  <title>Happy Birthday Vaidiiii! ✨</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-    body { background-color: #ffe6ea; color: #4a4a4a; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow-x: hidden; }
-    .card { background: #ffffff; width: 90%; max-width: 400px; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; display: none; animation: fadeIn 0.8s ease-in-out; }
+    body { background-color: #121212; color: #f1f1f1; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow-x: hidden; }
+    .card { background: #1e1e1e; width: 90%; max-width: 400px; padding: 25px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; display: none; animation: fadeIn 0.6s ease-out; border: 1px solid #333; }
     .card.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    h2 { color: #d63384; margin-bottom: 15px; font-size: 22px; }
-    p { font-size: 15px; line-height: 1.6; margin-bottom: 20px; color: #555; }
-    img { width: 100%; border-radius: 15px; margin-bottom: 15px; max-height: 350px; object-fit: cover; }
-    .btn { background: linear-gradient(45deg, #ff4081, #ff79b0); color: white; border: none; padding: 12px 25px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4); }
-    .switch-btn { font-size: 50px; background: none; border: none; cursor: pointer; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    h2 { color: #ff79b0; margin-bottom: 15px; font-size: 24px; text-shadow: 0 0 15px rgba(255,121,176,0.2); }
+    p { font-size: 16px; line-height: 1.6; margin-bottom: 20px; color: #ccc; }
+    img { width: 100%; border-radius: 20px; margin-bottom: 15px; max-height: 320px; object-fit: cover; border: 2px solid #444; }
+    .btn { background: #ff79b0; color: #121212; border: none; padding: 14px 28px; border-radius: 30px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(255, 121, 176, 0.2); }
+    .btn:hover { background: #ff4081; transform: scale(1.05); color: white; }
+    .switch-btn { font-size: 60px; background: none; border: none; cursor: pointer; animation: glow 2s infinite; }
+    @keyframes glow { 0% { text-shadow: 0 0 10px #ff79b0; } 50% { text-shadow: 0 0 25px #ff79b0; } 100% { text-shadow: 0 0 10px #ff79b0; } }
+    .cake-area { font-size: 80px; margin: 20px 0; cursor: pointer; }
     .flip-container { display: flex; justify-content: space-around; margin: 20px 0; }
-    .flip-card { width: 90px; height: 90px; perspective: 1000px; }
+    .flip-card { width: 100px; height: 100px; perspective: 1000px; }
     .flip-inner { width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer; position: relative; }
     .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-    .front, .back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; padding: 5px; }
-    .front { background: #ff79b0; color: white; }
-    .back { background: #ffe6ea; color: #d63384; transform: rotateY(180deg); border: 2px solid #ff79b0; }
+    .front, .back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; padding: 5px; text-align: center; }
+    .front { background: #333; color: #ff79b0; border: 1px solid #555; }
+    .back { background: #ff79b0; color: #121212; transform: rotateY(180deg); }
   </style>
 </head>
 <body>
@@ -30,16 +33,16 @@
 
   <!-- Slide 1 -->
   <div class="card active" id="slide1">
-    <h2>The room is dark... 💡</h2>
-    <p>Turn on the light to start the surprise!</p>
-    <button class="switch-btn" onclick="nextSlide(2); playMusic();">💡</button>
+    <h2>The room is dark... 🌙</h2>
+    <p>Tap the light to reveal the magic!</p>
+    <button class="switch-btn" onclick="nextSlide(2); playMusic();">✨</button>
   </div>
 
   <!-- Slide 2 -->
   <div class="card" id="slide2">
     <h2>Welcome Vaidiiii! 🌸</h2>
     <img src="cat.gif" alt="Cat GIF">
-    <p>Happyyyy Birthdayyyy myy therapist! 💖<br>Ready for your special day?</p>
+    <p>Happyyyy Birthdayyyy myy therapist! 💖<br>I have something special for you today.</p>
     <button class="btn" onclick="nextSlide(3)">Let's Begin ✨</button>
   </div>
 
@@ -48,7 +51,7 @@
     <h2>Little Angel ✨🥺</h2>
     <img src="photo5.jpg" alt="Childhood Photo">
     <p>Happiest birthday to the girl who has always stayed beside me, no matter what life brings. You're my strongest woman, my biggest comfort and my safest place.</p>
-    <button class="btn" onclick="nextSlide(4)">See Memory #1 👉</button>
+    <button class="btn" onclick="nextSlide(4)">Next 👉</button>
   </div>
 
   <!-- Slide 4 -->
@@ -56,58 +59,92 @@
     <h2>My Pure Blessings 🌸</h2>
     <img src="photo1.jpg" alt="Photo 1">
     <p>I pray that your life is always filled with happiness, peace and endless smiles. I hope my prayers hug you whenever my arms can't.</p>
-    <button class="btn" onclick="nextSlide(5)">Release Balloons 🎈</button>
+    <button class="btn" onclick="nextSlide(5)">See More 👉</button>
   </div>
 
-  <!-- Slide 5 -->
+  <!-- Slide 5 (Photo 6) -->
   <div class="card" id="slide5">
-    <h2>Make a Wish & Cut the Cake 🎂</h2>
-    <p style="font-size: 60px; margin: 20px 0;">🎂🕯️</p>
-    <p>Close your eyes, make a wish, and click below!</p>
-    <button class="btn" onclick="nextSlide(6)">Cut Cake 🎉</button>
+    <h2>No Klesh Zone 😇✨</h2>
+    <img src="photo6.jpg" alt="Cute Photo">
+    <p>My vaidiiii without devshi wale klesh 😅🫣🤭</p>
+    <button class="btn" onclick="nextSlide(6)">Next Photo 📸</button>
   </div>
 
-  <!-- Slide 6 -->
+  <!-- Slide 6 (Photo 7) -->
   <div class="card" id="slide6">
-    <h2>Keep Shining 💫</h2>
-    <img src="photo2.jpg" alt="Photo 2">
-    <p>May this year bring you everything your heart has been silently wishing for. Keep shining, keep smiling and never forget how deeply loved and appreciated you are.</p>
-    <button class="btn" onclick="nextSlide(7)">Open Birthday Wishes 🎁</button>
+    <h2>Beauty Class! 💆‍♀️✨</h2>
+    <img src="photo7.jpg" alt="Beauty">
+    <p>Already at the top level of beauty, still attending extra classes to become more beautiful.</p>
+    <button class="btn" onclick="nextSlide(7)">Next 👉</button>
   </div>
 
   <!-- Slide 7 -->
   <div class="card" id="slide7">
-    <h2>Flip the Cards for Wishes 🎁</h2>
-    <div class="flip-container">
-      <div class="flip-card" onclick="this.classList.toggle('flipped')">
-        <div class="flip-inner"><div class="front">Tap Me 💌</div><div class="back">Stay Happy! 😄</div></div>
-      </div>
-      <div class="flip-card" onclick="this.classList.toggle('flipped')">
-        <div class="flip-inner"><div class="front">Tap Me 💖</div><div class="back">Keep Smiling ✨</div></div>
-      </div>
-      <div class="flip-card" onclick="this.classList.toggle('flipped')">
-        <div class="flip-inner"><div class="front">Tap Me 🎉</div><div class="back">Bestie Forever ♾️</div></div>
-      </div>
-    </div>
-    <button class="btn" onclick="nextSlide(8)">Final Secret Letter ✉️</button>
+    <h2>Unforgettable Moments ✨</h2>
+    <img src="photo4.jpg" alt="Photo 4">
+    <p>Every moment spent with you is a treasure I keep close to my heart.</p>
+    <button class="btn" onclick="nextSlide(8)">Keep Moving 🎈</button>
   </div>
 
-  <!-- Slide 8 -->
+  <!-- Slide 8 (Interactive Cake) -->
   <div class="card" id="slide8">
-    <h2>Happy Birthday My Favorite Person ❤️</h2>
+    <h2>Make a Wish! 🎂</h2>
+    <div class="cake-area" id="cake" onclick="cutCake()">🎂</div>
+    <p id="cake-text">Click the cake to cut it!</p>
+    <button class="btn" onclick="nextSlide(9)">Proceed 🎉</button>
+  </div>
+
+  <!-- Slide 9 -->
+  <div class="card" id="slide9">
+    <h2>Keep Shining 💫</h2>
+    <img src="photo2.jpg" alt="Photo 2">
+    <p>May this year bring you everything your heart has been silently wishing for. Keep shining and stay as you are.</p>
+    <button class="btn" onclick="nextSlide(10)">Almost there 🎁</button>
+  </div>
+
+  <!-- Slide 10 -->
+  <div class="card" id="slide10">
+    <h2>Secret Notes 💌</h2>
+    <div class="flip-container">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner"><div class="front">Tap</div><div class="back">Stay happy</div></div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner"><div class="front">Tap</div><div class="back">Take care</div></div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner"><div class="front">Tap</div><div class="back">Of mine 😂</div></div>
+      </div>
+    </div>
+    <button class="btn" onclick="nextSlide(11)">Last one ✉️</button>
+  </div>
+
+  <!-- Slide 11 -->
+  <div class="card" id="slide11">
+    <h2>Birthday Wishes 🥂</h2>
+    <p>Sending you love, laughter and endless blessings on your special day.</p>
+    <button class="btn" onclick="nextSlide(12)">Final Reveal 🎁</button>
+  </div>
+
+  <!-- Slide 12 -->
+  <div class="card" id="slide12">
+    <h2>My Favorite! ❤️</h2>
     <img src="photo3.jpg" alt="Photo 3">
-    <p>Thank you for always supporting me, understanding me and never giving up on me. I truly can't imagine my life without you. Having you in my life is one of God's biggest blessings, and I'll always be thankful for you.</p>
-    <button class="btn" onclick="alert('Hope you loved it! ❤️')">Replay 🔄</button>
+    <p>Thank you for always supporting me. Having you in my life is God's biggest blessing. I'll always be thankful for you.</p>
+    <button class="btn" onclick="alert('Love you! ❤️')">Replay 🔄</button>
   </div>
 
   <script>
-    function nextSlide(slideNumber) {
-      document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
-      document.getElementById('slide' + slideNumber).classList.add('active');
+    function nextSlide(n) {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      document.getElementById('slide' + n).classList.add('active');
     }
     function playMusic() {
-      var music = document.getElementById("bg-music");
-      music.play().catch(e => console.log("Audio play blocked: ", e));
+      document.getElementById("bg-music").play();
+    }
+    function cutCake() {
+      document.getElementById("cake").innerText = "🍰";
+      document.getElementById("cake-text").innerText = "Yay! Cake is cut! 🎉";
     }
   </script>
 </body>
